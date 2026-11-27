@@ -1,0 +1,1290 @@
+{% extends "base.html" %}
+
+{% block title %}Rithu & Robin | Wedding Celebration | 16 January 2027{% endblock %}
+
+{% block content %}
+
+<!-- ========================================================
+     1. REALISTIC ROYAL WEDDING ENTRANCE CARD DOORS
+     ======================================================== -->
+
+<div id="kerala-door-screen" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden
+           bg-gradient-to-b from-[#14080B] via-[#0A0305] to-[#040102]
+           select-none transition-opacity duration-1000 cursor-pointer" onclick="openKeralaDoor()">
+
+    <!-- Ambient Golden Courtyard Glow -->
+    <div class="absolute inset-0 pointer-events-none
+        bg-[radial-gradient(ellipse_at_center,_rgba(212,175,55,0.18)_0%,_rgba(120,15,30,0.35)_40%,_transparent_75%)]">
+    </div>
+
+    <!-- Moving Wedding Flowers & Petals Canvas (Falling Jasmine Blossoms, White Lilies & Gold Rose Petals) -->
+    <canvas id="door-flowers-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+    <!-- Golden Dust Particles -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-60">
+        <div class="absolute top-1/4 left-1/6 w-2 h-2 rounded-full bg-amber-200 blur-[1px] animate-float"></div>
+
+        <div class="absolute top-1/3 right-1/5 w-2.5 h-2.5 rounded-full bg-amber-300 blur-[1.5px] animate-float"
+            style="animation-delay:1.2s"></div>
+
+        <div class="absolute bottom-1/3 left-1/4 w-1.5 h-1.5 rounded-full bg-amber-300 blur-[1px] animate-float"
+            style="animation-delay:2.4s"></div>
+
+        <div class="absolute top-2/3 right-1/4 w-2 h-2 rounded-full bg-amber-200 blur-[1px] animate-float"
+            style="animation-delay:1.8s"></div>
+    </div>
+
+    <!-- Door Stage -->
+    <div class="door-perspective-stage relative flex items-center justify-center
+                w-full h-full overflow-hidden">
+
+        <!-- Center Golden Aura -->
+        <div id="center-aura-light" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+                   pointer-events-none z-10 opacity-0 rounded-full" style="
+                width:140vmax;
+                height:140vmax;
+                background:radial-gradient(
+                    circle,
+                    rgba(255,255,245,1) 0%,
+                    rgba(255,235,140,0.95) 25%,
+                    rgba(212,175,55,0.75) 50%,
+                    rgba(180,120,20,0.35) 70%,
+                    transparent 85%
+                );
+                filter:blur(35px);
+                transform:translate(-50%,-50%) scale(0.05);
+                transition:transform 1.8s cubic-bezier(0.16,1,0.3,1),
+                           opacity 0.8s ease-out;
+            ">
+        </div>
+
+        <!-- Door Container (Guaranteed Fit with Margins on Mobile & Desktop - Zero Cropping) -->
+        <div id="door-container" class="door-card-container relative flex
+                   overflow-visible rounded-2xl sm:rounded-3xl border-2 sm:border-3 border-amber-400/90
+                   shadow-[0_25px_80px_rgba(0,0,0,0.95),_0_0_50px_rgba(212,175,55,0.45)]" style="width: min(calc(100vw - 32px), calc((88dvh - 24px) * 0.5498));
+                    height: min(calc(88dvh - 24px), calc((100vw - 32px) / 0.5498));
+                    max-width: 440px;
+                    aspect-ratio: 0.5498 / 1;">
+
+            <!-- LEFT DOOR (Full uncropped left panel) -->
+            <div id="door-panel-left"
+                class="door-leaf-left-panel relative w-1/2 h-full rounded-l-[14px] sm:rounded-l-[20px] overflow-hidden">
+                <img src="/static/images/kerala_door_left.png" alt="Left Royal Wedding Door"
+                    class="w-full h-full object-fill block select-none pointer-events-none" />
+                <div
+                    class="door-shading-overlay absolute inset-0 bg-black/0 transition-opacity duration-1000 pointer-events-none">
+                </div>
+            </div>
+
+            <!-- RIGHT DOOR (Full uncropped right panel) -->
+            <div id="door-panel-right"
+                class="door-leaf-right-panel relative w-1/2 h-full rounded-r-[14px] sm:rounded-r-[20px] overflow-hidden">
+                <img src="/static/images/kerala_door_right.png" alt="Right Royal Wedding Door"
+                    class="w-full h-full object-fill block select-none pointer-events-none" />
+                <div
+                    class="door-shading-overlay absolute inset-0 bg-black/0 transition-opacity duration-1000 pointer-events-none">
+                </div>
+            </div>
+
+            <!-- TAP TO OPEN Button (Enhanced Crystal Readability & Royal Gold Framing) -->
+            <div id="door-tap-seal" class="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2
+                       z-40 cursor-pointer group flex flex-col items-center w-max"
+                onclick="event.stopPropagation(); openKeralaDoor();">
+                <div class="relative p-[2px] rounded-full
+                           bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500
+                           shadow-[0_12px_35px_rgba(0,0,0,0.9),_0_0_30px_rgba(212,175,55,0.7)]
+                           animate-pulse-glow group-hover:scale-105 transition-all">
+                    <div class="bg-gradient-to-r from-[#200006] via-[#3D000C] to-[#200006]
+                               py-2 px-6 sm:py-2.5 sm:px-8 rounded-full
+                               flex items-center justify-center gap-2.5 border border-amber-300/40">
+                        <i class="fa-solid fa-hand-pointer text-xs sm:text-sm text-amber-300 animate-bounce"></i>
+                        <span
+                            class="font-cinzel font-black text-xs sm:text-sm tracking-[0.22em] text-[#FFF4C6] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] whitespace-nowrap">
+                            TAP TO OPEN
+                        </span>
+                        <i class="fa-solid fa-music text-xs text-amber-300 animate-pulse"></i>
+                    </div>
+                </div>
+                <!-- High-contrast subtitle capsule for guaranteed readability on any background -->
+                <div
+                    class="mt-1.5 px-3.5 py-0.5 rounded-full bg-black/85 border border-amber-400/40 shadow-lg backdrop-blur-sm">
+                    <span
+                        class="text-[9px] sm:text-[11px] text-amber-100 font-sans tracking-wider uppercase font-semibold whitespace-nowrap flex items-center gap-1.5 drop-shadow">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping inline-block"></span>
+                        Tap anywhere to open • With Music
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+<!-- ========================================================
+     2. HERO BANNER SECTION (100vh - GOLD BACKGROUND & CARD)
+     ======================================================== -->
+<section id="hero"
+    class="relative min-h-screen flex flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#FAF1DC] via-[#F5E5BE] to-[#ECD59D] text-center px-4 py-3 sm:py-5 border-b-2 border-gold-400">
+
+    <!-- Ambient Golden Aura & Canvas -->
+    <div class="absolute inset-0 pointer-events-none">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,246,214,0.7)_0%,_rgba(243,220,155,0.4)_50%,_rgba(212,175,55,0.15)_100%)]">
+        </div>
+        <canvas id="petals-canvas" class="absolute inset-0 w-full h-full opacity-80"></canvas>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 w-full max-w-5xl flex items-center justify-between px-3 sm:px-6 pt-1">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-heart text-crimson-700 text-lg"></i>
+            <span class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.2em] text-crimson-900">RITHU &
+                ROBIN</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="#schedule"
+                class="text-xs font-cinzel font-semibold text-crimson-800 hover:text-crimson-950 transition-colors hidden sm:inline-block tracking-wider">Schedule</a>
+            <a href="#location"
+                class="text-xs font-cinzel font-semibold text-crimson-800 hover:text-crimson-950 transition-colors hidden sm:inline-block tracking-wider">Venue</a>
+            <a href="#guest-photos"
+                class="text-xs font-cinzel font-semibold text-crimson-800 hover:text-crimson-950 transition-colors hidden sm:inline-block tracking-wider">Upload
+                Clicks</a>
+            <!-- <a href="{% url 'admin:app_guestphoto_changelist' %}"
+                class="px-3 py-1.5 rounded-full bg-crimson-800 border border-gold-300 text-[11px] font-cinzel font-bold text-gold-200 hover:bg-crimson-900 transition-all flex items-center gap-1.5 shadow-md"
+                title="View Admin Gallery">
+                <i class="fa-solid fa-crown text-gold-300 text-[10px]"></i> Admin
+            </a> -->
+        </div>
+    </header>
+
+    <!-- CENTERPIECE: 100vh Banner with Bride & Groom Wedding Card -->
+    <div class="relative z-20 flex-1 flex flex-col items-center justify-center my-auto w-full max-w-4xl px-2">
+
+        <!-- Shining Gold Foil Outer Frame with Dark Red Inner Matting -->
+        <div
+            class="relative p-2 sm:p-3 rounded-2xl bg-shining-gold shadow-shining-gold max-h-[82vh] flex items-center justify-center group">
+
+            <!-- Filigree Corner Brackets (Font Awesome) -->
+            <div class="absolute -top-2.5 -left-2.5 text-crimson-800 text-base drop-shadow"><i
+                    class="fa-solid fa-diamond"></i></div>
+            <div class="absolute -top-2.5 -right-2.5 text-crimson-800 text-base drop-shadow"><i
+                    class="fa-solid fa-diamond"></i></div>
+            <div class="absolute -bottom-2.5 -left-2.5 text-crimson-800 text-base drop-shadow"><i
+                    class="fa-solid fa-diamond"></i></div>
+            <div class="absolute -bottom-2.5 -right-2.5 text-crimson-800 text-base drop-shadow"><i
+                    class="fa-solid fa-diamond"></i></div>
+
+            <!-- Inner Dark Red Royal Border Frame -->
+            <div
+                class="relative rounded-xl overflow-hidden bg-crimson-900 border-2 border-gold-300 p-1 flex items-center justify-center shadow-2xl">
+                {% if wedding and wedding.banner_card_image %}
+                <img src="{{ wedding.banner_card_image.url }}" alt="Rithu and Robin's wedding invitation"
+                    class="h-[80vh] max-h-[80vh] w-[90vw] object-cover rounded-lg sm:h-auto sm:w-auto sm:max-h-[80vh] sm:max-w-[86vw] sm:object-contain"
+                    loading="eager">
+                {% else %}
+                <img src="/static/images/wedding_invitation_banner.jpg" alt="Rithu and Robin's wedding invitation"
+                    class="h-[80vh] max-h-[80vh] w-[90vw] object-cover rounded-lg sm:h-auto sm:w-auto sm:max-h-[80vh] sm:max-w-[86vw] sm:object-contain"
+                    loading="eager">
+                {% endif %}
+
+                <!-- Subtle gold shimmer on hover -->
+                <div
+                    class="absolute inset-0 bg-gradient-to-tr from-gold-300/0 via-gold-200/20 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER BOTTOM: Scroll Down Indicator -->
+    <div class="relative z-20 pb-2 sm:pb-4 flex flex-col items-center">
+        <a href="#countdown"
+            class="group flex flex-col items-center gap-1.5 text-crimson-900 hover:text-crimson-700 transition-all cursor-pointer">
+            <span class="font-cinzel text-[11px] sm:text-xs tracking-[0.35em] font-bold text-crimson-900">
+                SCROLL DOWN
+            </span>
+            <!-- Bouncing Chevron Indicator in Shining Gold -->
+            <div
+                class="w-8 h-8 rounded-full border-2 border-crimson-800 flex items-center justify-center bg-shining-gold shadow-md group-hover:scale-110 animate-bounce">
+                <i class="fa-solid fa-chevron-down text-crimson-900 text-xs"></i>
+            </div>
+        </a>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     3. COUNTDOWN SECTION (MORE GOLD BG & DARK RED BOXES)
+     ======================================================== -->
+<section id="countdown"
+    class="relative py-20 px-4 bg-gradient-to-b from-[#ECD59D] via-[#F8EED9] to-[#F3DC9B] border-t-2 border-gold-400 overflow-hidden">
+    <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold-400/20 rounded-full blur-3xl pointer-events-none">
+    </div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+        <!-- Section Header -->
+        <div class="flex items-center justify-center gap-3 mb-2">
+            <span class="gold-divider w-12 sm:w-20"></span>
+            <i class="fa-solid fa-heart text-crimson-700 text-lg"></i>
+            <span class="gold-divider w-12 sm:w-20"></span>
+        </div>
+        <h2 class="font-cinzel font-bold text-2xl sm:text-4xl text-crimson-900 tracking-wide mb-2">
+            THE AUSPICIOUS COUNTDOWN
+        </h2>
+        <p class="font-serif italic text-lg sm:text-xl text-crimson-800 max-w-xl mx-auto mb-8 font-medium">
+            Counting down to {{ event.date }} • {{ event.time }} IST
+        </p>
+
+        <!-- Countdown Timer 4-Box Grid (Dark Red Velvet Cards with Shining Gold Borders) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto mb-10">
+            <!-- DAYS -->
+            <div
+                class="relative bg-gradient-to-b from-crimson-800 via-crimson-900 to-[#2A0007] p-5 sm:p-7 rounded-2xl border-2 border-gold-300 shadow-shining-gold flex flex-col items-center justify-center group hover:scale-105 transition-all">
+                <i class="fa-solid fa-diamond absolute top-2 right-2 text-gold-300 text-[9px]"></i>
+                <span id="cd-days"
+                    class="font-cinzel font-black text-4xl sm:text-6xl text-shining-gold drop-shadow-md">00</span>
+                <span class="font-cinzel text-xs sm:text-sm tracking-[0.25em] text-gold-200 mt-2 font-bold">DAYS</span>
+            </div>
+
+            <!-- HOURS -->
+            <div
+                class="relative bg-gradient-to-b from-crimson-800 via-crimson-900 to-[#2A0007] p-5 sm:p-7 rounded-2xl border-2 border-gold-300 shadow-shining-gold flex flex-col items-center justify-center group hover:scale-105 transition-all">
+                <i class="fa-solid fa-diamond absolute top-2 right-2 text-gold-300 text-[9px]"></i>
+                <span id="cd-hours"
+                    class="font-cinzel font-black text-4xl sm:text-6xl text-shining-gold drop-shadow-md">00</span>
+                <span class="font-cinzel text-xs sm:text-sm tracking-[0.25em] text-gold-200 mt-2 font-bold">HOURS</span>
+            </div>
+
+            <!-- MINUTES -->
+            <div
+                class="relative bg-gradient-to-b from-crimson-800 via-crimson-900 to-[#2A0007] p-5 sm:p-7 rounded-2xl border-2 border-gold-300 shadow-shining-gold flex flex-col items-center justify-center group hover:scale-105 transition-all">
+                <i class="fa-solid fa-diamond absolute top-2 right-2 text-gold-300 text-[9px]"></i>
+                <span id="cd-minutes"
+                    class="font-cinzel font-black text-4xl sm:text-6xl text-shining-gold drop-shadow-md">00</span>
+                <span
+                    class="font-cinzel text-xs sm:text-sm tracking-[0.25em] text-gold-200 mt-2 font-bold">MINUTES</span>
+            </div>
+
+            <!-- SECONDS -->
+            <div
+                class="relative bg-gradient-to-b from-crimson-800 via-crimson-900 to-[#2A0007] p-5 sm:p-7 rounded-2xl border-2 border-gold-300 shadow-shining-gold flex flex-col items-center justify-center group hover:scale-105 transition-all">
+                <i class="fa-solid fa-diamond absolute top-2 right-2 text-gold-300 text-[9px]"></i>
+                <span id="cd-seconds"
+                    class="font-cinzel font-black text-4xl sm:text-6xl text-shining-gold drop-shadow-md">00</span>
+                <span
+                    class="font-cinzel text-xs sm:text-sm tracking-[0.25em] text-gold-200 mt-2 font-bold">SECONDS</span>
+            </div>
+        </div>
+
+        <!-- Event Details Badge -->
+        <div
+            class="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 px-6 py-3.5 rounded-full bg-shining-gold border-2 border-white shadow-lg text-crimson-900 font-bold">
+            <span class="text-sm font-cinzel flex items-center gap-2">
+                <i class="fa-regular fa-calendar-days text-crimson-800"></i>
+                <span>{{ event.date }}</span>
+            </span>
+            <span class="hidden sm:inline text-crimson-700">•</span>
+            <span class="text-sm font-cinzel flex items-center gap-2">
+                <i class="fa-regular fa-clock text-crimson-800"></i>
+                <span>{{ event.time }} IST • Church</span>
+            </span>
+            <span class="hidden sm:inline text-crimson-700">•</span>
+            <span class="text-sm font-cinzel flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-crimson-800"></i>
+                <span>{{ event.auditorium_time }} • Auditorium</span>
+            </span>
+        </div>
+
+        <!-- Add to Calendar Action in Dark Red with Shining Gold Border -->
+        <div class="mt-6">
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Ceremony%3A+Rithu+%26+Robin&dates=20270116T043000Z/20270116T073000Z&details=Wedding+ceremony+at+10%3A00+AM+at+St.+George+Jacobite+Syrian+Cathedral%2C+Karingachira.+Celebration+at+1%3A00+PM+at+St.+Ignatius+Parish+Hall%2C+Kanjiramattom.&location=St.+George+Jacobite+Syrian+Cathedral%2C+Karingachira"
+                target="_blank"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-crimson-800 text-gold-200 border-2 border-gold-300 font-cinzel font-bold text-xs tracking-wider shadow-crimson-deep hover:bg-crimson-700 hover:scale-105 transition-all">
+                <i class="fa-regular fa-calendar-plus text-sm text-gold-300"></i>
+                <span>Add to Google Calendar</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     4. COUPLE SECTION (BRIDE & GROOM CARDS WITH GUARANTEED PHOTOS)
+     ======================================================== -->
+<section id="schedule"
+    class="relative py-24 px-4 bg-gradient-to-b from-[#F3DC9B] via-[#FAF1DC] to-[#F1DEB2] border-t-2 border-gold-400">
+    <div class="max-w-5xl mx-auto">
+
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <span class="gold-divider w-16"></span>
+                <i class="fa-solid fa-heart text-crimson-700 text-2xl"></i>
+                <span class="gold-divider w-16"></span>
+            </div>
+            <h2 class="font-cinzel font-bold text-3xl sm:text-5xl text-crimson-900 tracking-wide mb-3">
+                CELEBRATION OF LOVE
+            </h2>
+            <p class="font-serif italic text-lg sm:text-xl text-crimson-800 max-w-xl mx-auto font-medium">
+                Please join us in celebrating the holy wedding ceremony of
+            </p>
+        </div>
+
+        <!-- Bride & Groom Royal Cards with Photo Backgrounds -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 relative">
+
+            <!-- Central Golden Ampersand Seal (Desktop) -->
+            <div
+                class="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 rounded-full bg-shining-gold border-2 border-white shadow-shining-gold items-center justify-center text-crimson-900 font-alex text-3xl font-bold">
+                &
+            </div>
+
+            <!-- BRIDE CARD WITH GUARANTEED PHOTO RENDERING -->
+            <div class="relative h-[490px] sm:h-[550px] rounded-3xl overflow-hidden border-3 border-gold-400 shadow-2xl group flex flex-col justify-between p-6 sm:p-8 hover:scale-[1.02] transition-all bg-[#2A0007]"
+                style="z-index: 1;">
+
+                <!-- Direct HTML Image with multi-layer fallback ensuring 100% visibility -->
+                <img src="{% if wedding and wedding.bride_image %}{{ wedding.bride_image.url }}{% else %}/static/images/bride_card.jpg{% endif %}"
+                    onerror="if(this.src!=='data:image/jpeg;base64,{{ bride_b64 }}'){ this.src='data:image/jpeg;base64,{{ bride_b64 }}'; } else { this.src='/static/images/bride_card.jpg'; }"
+                    data-fallback="/static/images/bride_card.jpg" alt="{{ wedding.bride_name|default:'Rithu' }}"
+                    class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    style="z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center;" />
+
+                <!-- Ambient Dark Red Gradient only on bottom 32% for clear text contrast without obscuring faces -->
+                <div class="absolute inset-0 pointer-events-none"
+                    style="z-index: 2; background: linear-gradient(to top, rgba(28, 0, 5, 0.96) 0%, rgba(45, 0, 8, 0.8) 22%, transparent 40%);">
+                </div>
+
+                <!-- Top Tag -->
+                <div class="relative self-start" style="z-index: 3;">
+                    <span
+                        class="px-3.5 py-1.5 rounded-full bg-crimson-950/90 border border-gold-300 text-gold-200 text-xs font-cinzel font-bold tracking-widest uppercase shadow backdrop-blur-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-person-dress text-gold-300"></i> The Bride
+                    </span>
+                </div>
+
+                <!-- Bottom Side Content: Name and Text -->
+                <div class="relative text-center flex flex-col items-center" style="z-index: 3;">
+                    <h3 class="font-script text-4xl sm:text-5xl text-shining-gold my-1 drop-shadow-lg">{{ wedding.bride_name|default:"Rithu" }}</h3>
+                    <div class="gold-divider w-28 my-2"></div>
+                    <p class="font-serif text-gold-100 text-base sm:text-lg drop-shadow font-medium">{{ wedding.bride_parents|default:"D/o. Babu Tharian & Sheeba Babu" }}</p>
+                    <p class="font-sans text-gold-200/90 text-sm mt-1 drop-shadow">{{ wedding.bride_house|default:"Parackal House, Angamaly" }}</p>
+                </div>
+            </div>
+
+            <!-- GROOM CARD WITH GUARANTEED PHOTO RENDERING -->
+            <div class="relative h-[490px] sm:h-[550px] rounded-3xl overflow-hidden border-3 border-gold-400 shadow-2xl group flex flex-col justify-between p-6 sm:p-8 hover:scale-[1.02] transition-all bg-[#2A0007]"
+                style="z-index: 1;">
+
+                <!-- Direct HTML Image with multi-layer fallback ensuring 100% visibility -->
+                <img src="{% if wedding and wedding.groom_image %}{{ wedding.groom_image.url }}{% else %}/static/images/groom_card.jpg{% endif %}"
+                    onerror="if(this.src!=='data:image/jpeg;base64,{{ groom_b64 }}'){ this.src='data:image/jpeg;base64,{{ groom_b64 }}'; } else { this.src='/static/images/groom_card.jpg'; }"
+                    data-fallback="/static/images/groom_card.jpg" alt="{{ wedding.groom_name|default:'Robin' }}"
+                    class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    style="z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;" />
+
+                <!-- Ambient Dark Red Gradient only on bottom 32% for clear text contrast without obscuring faces -->
+                <div class="absolute inset-0 pointer-events-none"
+                    style="z-index: 2; background: linear-gradient(to top, rgba(28, 0, 5, 0.96) 0%, rgba(45, 0, 8, 0.8) 22%, transparent 40%);">
+                </div>
+
+                <!-- Top Tag -->
+                <div class="relative self-start" style="z-index: 3;">
+                    <span
+                        class="px-3.5 py-1.5 rounded-full bg-crimson-950/90 border border-gold-300 text-gold-200 text-xs font-cinzel font-bold tracking-widest uppercase shadow backdrop-blur-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-tie text-gold-300"></i> The Groom
+                    </span>
+                </div>
+
+                <!-- Bottom Side Content: Name and Text -->
+                <div class="relative text-center flex flex-col items-center" style="z-index: 3;">
+                    <h3 class="font-script text-4xl sm:text-5xl text-shining-gold my-1 drop-shadow-lg">{{ wedding.groom_name|default:"Robin" }}</h3>
+                    <div class="gold-divider w-28 my-2"></div>
+                    <p class="font-serif text-gold-100 text-base sm:text-lg drop-shadow font-medium">{{ wedding.groom_parents|default:"S/o. (Late) Roy Thomas & Bindhu Roy" }}</p>
+                    <p class="font-sans text-gold-200/90 text-sm mt-1 drop-shadow">{{ wedding.groom_house|default:"Thottukadavil House, Kanjiramattom" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Program Timeline Header -->
+        <div class="text-center mb-12">
+            <h3 class="font-cinzel font-bold text-2xl sm:text-3xl text-crimson-900 tracking-widest uppercase">
+                Wedding Day Schedule
+            </h3>
+            <p class="font-serif italic text-crimson-800 text-base mt-1 font-medium">
+                {{ event.date }} • Wedding Day Schedule
+            </p>
+        </div>
+
+        <!-- Vertical Timeline in Shining Gold with Dark Red Cards -->
+        <div class="relative max-w-3xl mx-auto">
+            <div
+                class="absolute left-6 sm:left-1/2 top-4 bottom-4 -translate-x-1/2 w-1 bg-gradient-to-b from-gold-400 via-gold-500 to-gold-600 rounded-full">
+            </div>
+
+            <div class="relative flex flex-col sm:flex-row items-start sm:items-center mb-10 group">
+                <div class="w-full sm:w-1/2 sm:pr-10 sm:text-right pl-14 sm:pl-0">
+                    <span class="font-cinzel font-bold text-lg text-crimson-800">{{ event.time }}</span>
+                    <h4 class="font-serif font-bold text-xl text-crimson-950">Wedding Ceremony</h4>
+                    <p class="text-crimson-900/80 text-sm mt-1">{{ event.church }}</p>
+                </div>
+                <div
+                    class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-crimson-800 border-2 border-gold-300 flex items-center justify-center text-gold-200 shadow-shining-gold z-10 text-sm">
+                    <i class="fa-solid fa-church"></i>
+                </div>
+                <div class="w-full sm:w-1/2 sm:pl-10 hidden sm:block"></div>
+            </div>
+
+            <div class="relative flex flex-col sm:flex-row items-start sm:items-center group">
+                <div class="w-full sm:w-1/2 sm:pr-10 hidden sm:block"></div>
+                <div class="w-full sm:w-1/2 sm:pl-10 pl-14 sm:pl-10">
+                    <span class="font-cinzel font-bold text-lg text-crimson-800">{{ event.auditorium_time }}</span>
+                    <h4 class="font-serif font-bold text-xl text-crimson-950">Wedding Celebration</h4>
+                    <p class="text-crimson-900/80 text-sm mt-1">{{ event.venue }}</p>
+                </div>
+                <div
+                    class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-crimson-800 border-2 border-gold-300 flex items-center justify-center text-gold-200 shadow-shining-gold z-10 text-sm">
+                    <i class="fa-solid fa-champagne-glasses"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compliments banner -->
+        <div
+            class="mt-16 text-center p-6 rounded-2xl bg-shining-gold border-2 border-white shadow-md max-w-2xl mx-auto">
+            <p class="font-serif italic text-crimson-900 text-lg font-bold">
+                "We look forward to celebrating this special day with you."
+            </p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     5. GOOGLE MAP LOCATION SECTION (GOLD & DARK RED)
+     ======================================================== -->
+<section id="location"
+    class="relative py-24 px-4 bg-gradient-to-b from-[#F1DEB2] via-[#FDF7E7] to-[#F5E5BE] border-t-2 border-gold-400">
+    <div class="max-w-5xl mx-auto">
+        <!-- Section Header -->
+        <div class="text-center mb-12">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <span class="gold-divider w-16"></span>
+                <i class="fa-solid fa-location-dot text-crimson-700 text-2xl"></i>
+                <span class="gold-divider w-16"></span>
+            </div>
+            <h2 class="font-cinzel font-bold text-3xl sm:text-5xl text-crimson-900 tracking-wide mb-3">
+                EVENT VENUE & LOCATION
+            </h2>
+            <p class="font-serif italic text-lg sm:text-xl text-crimson-800 max-w-xl mx-auto font-medium">
+                Join us to celebrate the wedding in Karingachira and Kanjiramattom
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div
+                class="lg:col-span-5 bg-gradient-to-b from-crimson-800 via-crimson-900 to-[#2A0007] p-6 sm:p-8 rounded-3xl border-2 border-gold-300 shadow-crimson-deep">
+                <div class="mb-6">
+                    <span
+                        class="px-3 py-1 rounded-full bg-shining-gold text-crimson-950 text-xs font-cinzel tracking-widest font-black uppercase">
+                        Wedding Ceremony • {{ event.time }}
+                    </span>
+                    <h3 class="font-cinzel font-bold text-xl text-shining-gold mt-4 mb-2">{{ event.church }}</h3>
+                    <a href="{{ event.church_maps_url }}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 text-gold-200 underline underline-offset-4">
+                        <i class="fa-solid fa-map-location-dot"></i> View church on Google Maps
+                    </a>
+                </div>
+                <div class="gold-divider my-6"></div>
+                <div>
+                    <span
+                        class="px-3 py-1 rounded-full bg-shining-gold text-crimson-950 text-xs font-cinzel tracking-widest font-black uppercase">
+                        Wedding Celebration • {{ event.auditorium_time }}
+                    </span>
+                    <h3 class="font-cinzel font-bold text-xl text-shining-gold mt-4 mb-2">{{ event.venue }}</h3>
+                    <a href="{{ event.google_maps_url }}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 text-gold-200 underline underline-offset-4">
+                        <i class="fa-solid fa-map-location-dot"></i> View auditorium on Google Maps
+                    </a>
+                </div>
+                <button onclick="copyVenueAddress()"
+                    class="mt-8 py-3 px-4 rounded-xl bg-crimson-950 border-2 border-gold-300 text-gold-200 font-cinzel text-xs tracking-wider hover:bg-crimson-900 transition-all flex items-center justify-center gap-2"
+                    title="Copy Venue Details">
+                    <i id="copy-btn-icon" class="fa-regular fa-copy text-sm"></i>
+                    <span id="copy-btn-text">Copy Venue Details</span>
+                </button>
+            </div>
+
+            <!-- Embedded Google Map -->
+            <div
+                class="lg:col-span-7 rounded-3xl overflow-hidden border-2 border-gold-400 shadow-xl bg-white relative min-h-[380px]">
+                <iframe title="St. Ignatius Parish Hall Map"
+                    src="https://maps.google.com/maps?q=St.+Ignatius+Parish+Hall%2C+Kanjiramattom&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    class="w-full h-full min-h-[380px] border-0" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+                <div
+                    class="absolute bottom-4 left-4 bg-crimson-900/90 border border-gold-300 rounded-lg px-3 py-1.5 backdrop-blur-md shadow-lg pointer-events-none flex items-center gap-2 text-gold-200">
+                    <i class="fa-solid fa-location-dot text-gold-300 text-xs"></i>
+                    <span class="text-xs font-cinzel font-bold">St. Ignatius Parish Hall, Kanjiramattom</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     6. GUEST PHOTO UPLOAD & MEMORIES SECTION
+     ======================================================== -->
+<section id="guest-photos"
+    class="relative py-24 px-4 bg-gradient-to-b from-[#F5E5BE] via-[#FBF4E4] to-[#EEDDB3] border-t-2 border-gold-400">
+    <div class="max-w-5xl mx-auto">
+
+        <!-- Section Header -->
+        <div class="text-center mb-12">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <span class="gold-divider w-16"></span>
+                <i class="fa-solid fa-camera text-crimson-700 text-2xl"></i>
+                <span class="gold-divider w-16"></span>
+            </div>
+            <h2 class="font-cinzel font-bold text-3xl sm:text-5xl text-crimson-900 tracking-wide mb-3">
+                CAPTURE & SHARE MEMORIES
+            </h2>
+            <p class="font-serif italic text-lg sm:text-xl text-crimson-800 max-w-2xl mx-auto font-medium">
+                Did you take photos at the event? Select and upload your favorite clicks directly to our wedding memory
+                album!
+            </p>
+        </div>
+
+        <!-- Multi-Photo Upload Card in Royal Dark Red Velvet with Shining Gold Foil -->
+        <div
+            class="bg-gradient-to-b from-crimson-800 via-crimson-900 to-[#2A0007] p-6 sm:p-10 rounded-3xl border-2 border-gold-300 shadow-crimson-deep mb-16 relative overflow-hidden">
+
+            <form id="guest-upload-form" class="space-y-6">
+                {% csrf_token %}
+
+                <!-- Guest Info Inputs -->
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label
+                            class="block font-cinzel text-xs tracking-wider text-gold-200 mb-1.5 uppercase font-bold">Your
+                            Name / Family Name *</label>
+                        <input type="text" id="guest-name-input" name="guest_name" required
+                            placeholder="e.g. Thomas Family / Alex & Friends"
+                            class="w-full px-4 py-3 rounded-xl bg-[#FFF9E6] border border-gold-400 text-crimson-900 placeholder-crimson-900/60 caret-crimson-900 focus:outline-none focus:border-gold-300 focus:ring-1 focus:ring-gold-300 transition-all font-sans">
+                    </div>
+                </div>
+
+                <!-- Group File Upload Drop Zone -->
+                <div>
+                    <label class="block font-cinzel text-xs tracking-wider text-gold-200 mb-1.5 uppercase font-bold">
+                        Select Photos (You can select multiple photos at once) *
+                    </label>
+
+                    <div id="drop-zone" onclick="document.getElementById('file-input').click()"
+                        class="border-2 border-dashed border-gold-300 rounded-2xl p-8 sm:p-12 text-center bg-crimson-950/70 hover:bg-crimson-900/60 hover:border-white transition-all cursor-pointer group">
+
+                        <input type="file" id="file-input" name="images" multiple accept="image/*" class="hidden"
+                            onchange="handleFilesSelected(this.files)">
+
+                        <div class="flex flex-col items-center">
+                            <div
+                                class="w-16 h-16 rounded-full bg-shining-gold flex items-center justify-center text-crimson-900 text-3xl group-hover:scale-110 transition-transform mb-3 shadow-shining-gold">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <h4 class="font-cinzel text-base sm:text-lg text-shining-gold font-bold">
+                                Tap to Browse or Drag & Drop Photos
+                            </h4>
+                            <p class="text-xs sm:text-sm text-gold-200/80 mt-1">
+                                Supports group selection: Select 1, 5, 10 or more images (JPG, PNG, HEIC, WEBP)
+                            </p>
+                            <span
+                                class="mt-3 px-4 py-1.5 rounded-full bg-shining-gold text-crimson-950 text-xs font-cinzel font-bold border border-white flex items-center gap-1.5 shadow">
+                                <i class="fa-regular fa-images text-xs"></i> Choose Files
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Files Preview Grid -->
+                <div id="preview-container" class="hidden">
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="preview-count" class="font-cinzel text-xs text-gold-300 font-bold tracking-wider">
+                            0 PHOTOS SELECTED
+                        </span>
+                        <button type="button" onclick="clearSelectedFiles()"
+                            class="text-xs text-red-300 hover:text-red-200 font-cinzel underline">
+                            Clear all
+                        </button>
+                    </div>
+                    <div id="preview-grid"
+                        class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 max-h-64 overflow-y-auto p-2 bg-crimson-950 rounded-xl border border-gold-400/50">
+                    </div>
+                </div>
+
+                <!-- Upload Progress Bar in Shining Gold -->
+                <div id="upload-progress-container" class="hidden space-y-2">
+                    <div class="flex justify-between text-xs font-cinzel text-gold-200 font-bold">
+                        <span id="upload-status-text">Uploading memories...</span>
+                        <span id="upload-percentage">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-crimson-950 rounded-full overflow-hidden border border-gold-400">
+                        <div id="upload-progress-bar"
+                            class="h-full bg-shining-gold rounded-full transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- Submit Button in Shining Gold -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-gold-200 font-sans flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-gold-300"></i>
+                        <span>Uploaded photos will be saved directly for Robin, Rithu & family to cherish.</span>
+                    </p>
+                    <button type="submit" id="upload-submit-btn"
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-shining-gold text-crimson-950 font-cinzel font-black text-sm tracking-widest shadow-shining-gold hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 border border-white">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                        <span id="upload-btn-label">UPLOAD PHOTOS NOW</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ========================================================
+     7. FOOTER SECTION
+     ======================================================== -->
+<footer
+    class="relative py-12 px-4 bg-gradient-to-b from-crimson-900 to-[#2A0007] border-t-2 border-gold-400 text-center text-gold-100">
+    <div class="max-w-4xl mx-auto flex flex-col items-center">
+        <i class="fa-solid fa-heart text-gold-300 text-2xl mb-2"></i>
+        <h4 class="font-alex text-3xl sm:text-4xl text-shining-gold">Rithu & Robin</h4>
+        <p class="font-cinzel text-xs tracking-[0.25em] text-gold-200 uppercase mt-1 font-bold">
+            Wedding Celebration • {{ event.date }}
+        </p>
+
+        <div class="gold-divider w-32 my-6"></div>
+
+        <p class="font-serif italic text-sm text-gold-100 max-w-lg">
+            Parackal & Thottukadavil Families cordially invite you to celebrate and shower your heartfelt blessings.
+        </p>
+
+        <div class="mt-8 flex flex-wrap justify-center items-center gap-4 text-xs font-cinzel text-gold-300">
+            <a href="#hero" class="hover:text-gold-100 transition-colors">Back to Top ↑</a>
+            <span>•</span>
+            <a href="#schedule" class="hover:text-gold-100 transition-colors">Program</a>
+            <span>•</span>
+            <a href="#location" class="hover:text-gold-100 transition-colors">Location</a>
+            <span>•</span>
+            <a href="{% url 'admin:app_guestphoto_changelist' %}"
+                class="hover:text-gold-100 transition-colors flex items-center gap-1 font-bold">
+                <i class="fa-solid fa-crown text-[10px]"></i> Admin View
+            </a>
+        </div>
+
+        <p class="text-[11px] text-gold-400/80 mt-6 font-sans">
+            Crafted with love for Rithu & Robin
+        </p>
+    </div>
+</footer>
+
+
+<!-- ========================================================
+     8. LIGHTBOX MODAL FOR HIGH-RES PHOTO VIEWING
+     ======================================================== -->
+<div id="lightbox-modal"
+    class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <button onclick="closeLightbox()"
+        class="absolute top-6 right-6 w-10 h-10 rounded-full bg-crimson-900 border-2 border-gold-300 text-gold-200 flex items-center justify-center text-lg hover:scale-110 transition-all z-10"
+        title="Close">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="max-w-4xl max-h-[90vh] flex flex-col items-center">
+        <img id="lightbox-img" src="" alt="Guest memory"
+            class="max-h-[75vh] w-auto max-w-full object-contain rounded-xl border-2 border-gold-400 shadow-2xl">
+        <div class="mt-4 text-center">
+            <h4 id="lightbox-guest" class="font-cinzel font-bold text-lg text-shining-gold"></h4>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================
+     9. TOAST NOTIFICATION CONTAINER (Font Awesome only)
+     ======================================================== -->
+<div id="toast"
+    class="fixed top-6 right-6 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-500 px-5 py-3 rounded-2xl bg-crimson-900 border-2 border-gold-300 text-gold-100 shadow-shining-gold flex items-center gap-3">
+    <i id="toast-icon" class="fa-solid fa-bell text-gold-300 text-lg"></i>
+    <span id="toast-msg" class="text-xs sm:text-sm font-cinzel font-medium">Notification</span>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    /* =========================================================
+       1. REALISTIC 3D GOLDEN PALACE DOOR OPENING & AUDIO TRIGGER
+       ========================================================= */
+    let doorOpened = false;
+    function openKeralaDoor() {
+        if (doorOpened) return;
+        doorOpened = true;
+
+        const doorScreen = document.getElementById('kerala-door-screen');
+        const doorContainer = document.getElementById('door-container');
+        const tapSeal = document.getElementById('door-tap-seal');
+        const centerAura = document.getElementById('center-aura-light');
+
+        // Start Romantic Wedding Song immediately on tap
+        startRomanticAudio();
+
+        // Animate prompt fading smoothly
+        if (tapSeal) {
+            tapSeal.style.transition = 'all 0.4s cubic-bezier(0.2, 0.8, 0.25, 1)';
+            tapSeal.style.opacity = '0';
+            tapSeal.style.transform = 'translate(-50%, 20px) scale(0.95)';
+        }
+
+        // Expand golden aura light outwards from the center (fills entire screen)
+        if (centerAura) {
+            centerAura.style.opacity = '1';
+            centerAura.style.transform = 'translate(-50%, -50%) scale(1)';
+        }
+
+        // Trigger 3D door swing (left opens -112deg, right opens 112deg)
+        if (doorContainer) {
+            doorContainer.classList.add('door-opened-state');
+            doorContainer.classList.add('door-is-opened');
+            doorContainer.classList.add('door-opened');
+        }
+
+        // Smoothly fade out the door overlay after 1.6s
+        setTimeout(() => {
+            if (doorScreen) {
+                doorScreen.style.opacity = '0';
+                doorScreen.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    doorScreen.style.display = 'none';
+                }, 1000);
+            }
+        }, 1600);
+    }
+
+    function reopenDoor() {
+        doorOpened = false;
+        const doorScreen = document.getElementById('kerala-door-screen');
+        const doorContainer = document.getElementById('door-container');
+        const tapSeal = document.getElementById('door-tap-seal');
+        const centerAura = document.getElementById('center-aura-light');
+
+        if (doorScreen) {
+            doorScreen.style.display = 'flex';
+            doorScreen.style.pointerEvents = 'auto';
+            setTimeout(() => {
+                doorScreen.style.opacity = '1';
+                if (doorContainer) {
+                    doorContainer.classList.remove('door-opened-state');
+                    doorContainer.classList.remove('door-is-opened');
+                    doorContainer.classList.remove('door-opened');
+                }
+                if (tapSeal) {
+                    tapSeal.style.opacity = '1';
+                    tapSeal.style.transform = 'translate(-50%, 0) scale(1)';
+                }
+                if (centerAura) {
+                    centerAura.style.opacity = '0';
+                    centerAura.style.transform = 'translate(-50%, -50%) scale(0.05)';
+                }
+                initDoorFlowers();
+            }, 50);
+        }
+    }
+
+    document.getElementById('kerala-door-screen').addEventListener('click', function (e) {
+        openKeralaDoor();
+    });
+
+
+    /* =========================================================
+       1B. MOVING WEDDING FLOWERS ON DOOR SECTION
+       (Falling Jasmine Blossoms, White Lilies & Golden Petals)
+       ========================================================= */
+    const doorCanvas = document.getElementById('door-flowers-canvas');
+    let doorFlowerAnimId = null;
+
+    function initDoorFlowers() {
+        if (!doorCanvas) return;
+        const dCtx = doorCanvas.getContext('2d');
+        let dWidth = doorCanvas.width = window.innerWidth;
+        let dHeight = doorCanvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            if (doorCanvas) {
+                dWidth = doorCanvas.width = window.innerWidth;
+                dHeight = doorCanvas.height = window.innerHeight;
+            }
+        });
+
+        // 3 realistic wedding flower varieties:
+        // 1. Jasmine blossom (5 white petals with golden core)
+        // 2. White Lily petal (graceful tapering petal with 3D flip)
+        // 3. Golden velvet petal (swaying golden rose petal)
+        const flowerTypes = ['jasmine', 'lily', 'golden'];
+        const flowers = [];
+        const count = 42;
+
+        for (let i = 0; i < count; i++) {
+            flowers.push({
+                x: Math.random() * dWidth,
+                y: Math.random() * dHeight,
+                size: Math.random() * 9 + 8,
+                type: flowerTypes[Math.floor(Math.random() * flowerTypes.length)],
+                speedY: Math.random() * 1.3 + 0.6,
+                swaySpeed: Math.random() * 0.025 + 0.015,
+                swayAmp: Math.random() * 2.0 + 0.8,
+                swayPhase: Math.random() * Math.PI * 2,
+                rotation: Math.random() * Math.PI * 2,
+                rotationSpeed: (Math.random() - 0.5) * 0.03,
+                opacity: Math.random() * 0.4 + 0.6,
+                flip: Math.random() * Math.PI,
+                flipSpeed: Math.random() * 0.03 + 0.01
+            });
+        }
+
+        function drawJasmine(ctx, s) {
+            ctx.save();
+            for (let p = 0; p < 5; p++) {
+                ctx.save();
+                ctx.rotate((p * Math.PI * 2) / 5);
+                ctx.beginPath();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.shadowColor = 'rgba(212, 175, 55, 0.4)';
+                ctx.shadowBlur = 4;
+                ctx.ellipse(0, -s * 0.55, s * 0.35, s * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            // Golden blossom eye
+            ctx.beginPath();
+            ctx.fillStyle = '#E5B83B';
+            ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawLily(ctx, s, flip) {
+            ctx.save();
+            ctx.scale(1, Math.max(0.15, Math.abs(Math.cos(flip))));
+            ctx.beginPath();
+            ctx.fillStyle = '#FFF8EE';
+            ctx.shadowColor = 'rgba(240, 215, 140, 0.45)';
+            ctx.shadowBlur = 5;
+            ctx.moveTo(0, -s);
+            ctx.bezierCurveTo(s * 0.6, -s * 0.4, s * 0.5, s * 0.5, 0, s);
+            ctx.bezierCurveTo(-s * 0.5, s * 0.5, -s * 0.6, -s * 0.4, 0, -s);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.4)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 0.7);
+            ctx.lineTo(0, s * 0.7);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawGolden(ctx, s, flip) {
+            ctx.save();
+            ctx.scale(Math.max(0.15, Math.abs(Math.cos(flip))), 1);
+            ctx.beginPath();
+            ctx.fillStyle = '#E8BD4B';
+            ctx.shadowColor = 'rgba(180, 120, 20, 0.4)';
+            ctx.shadowBlur = 4;
+            ctx.ellipse(0, 0, s * 0.8, s * 0.45, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        if (doorFlowerAnimId) {
+            cancelAnimationFrame(doorFlowerAnimId);
+        }
+
+        function animate() {
+            if (doorOpened) {
+                dCtx.clearRect(0, 0, dWidth, dHeight);
+                return;
+            }
+            dCtx.clearRect(0, 0, dWidth, dHeight);
+
+            flowers.forEach(f => {
+                f.y += f.speedY;
+                f.swayPhase += f.swaySpeed;
+                f.x += Math.sin(f.swayPhase) * f.swayAmp;
+                f.rotation += f.rotationSpeed;
+                f.flip += f.flipSpeed;
+
+                if (f.y > dHeight + 20) {
+                    f.y = -20;
+                    f.x = Math.random() * dWidth;
+                }
+                if (f.x > dWidth + 20) f.x = -20;
+                if (f.x < -20) f.x = dWidth + 20;
+
+                dCtx.save();
+                dCtx.translate(f.x, f.y);
+                dCtx.rotate(f.rotation);
+                dCtx.globalAlpha = f.opacity;
+
+                if (f.type === 'jasmine') {
+                    drawJasmine(dCtx, f.size);
+                } else if (f.type === 'lily') {
+                    drawLily(dCtx, f.size, f.flip);
+                } else {
+                    drawGolden(dCtx, f.size, f.flip);
+                }
+
+                dCtx.restore();
+            });
+
+            doorFlowerAnimId = requestAnimationFrame(animate);
+        }
+        animate();
+    }
+    initDoorFlowers();
+
+
+    /* =========================================================
+       2. COUNTDOWN TIMER (TARGET: SATURDAY, 16 JANUARY 2027, 10:00 AM IST)
+       ========================================================= */
+    // Target: Jan 16, 2027, 10:00 AM IST = 04:30:00 AM UTC (Month index 0 in JS Date.UTC)
+    const targetTimestamp = Date.UTC(2027, 0, 16, 4, 30, 0);
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const diff = targetTimestamp - now;
+
+        const daysEl = document.getElementById('cd-days');
+        const hoursEl = document.getElementById('cd-hours');
+        const minsEl = document.getElementById('cd-minutes');
+        const secsEl = document.getElementById('cd-seconds');
+
+        if (diff <= 0) {
+            if (daysEl) daysEl.textContent = "00";
+            if (hoursEl) hoursEl.textContent = "00";
+            if (minsEl) minsEl.textContent = "00";
+            if (secsEl) secsEl.textContent = "00";
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minsEl) minsEl.textContent = String(minutes).padStart(2, '0');
+        if (secsEl) secsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+
+    /* =========================================================
+       3. FALLING SHINING GOLD PETALS & SPARKLES CANVAS
+       ========================================================= */
+    const canvas = document.getElementById('petals-canvas');
+    if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const particleCount = 42;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 4 + 1.5,
+                color: Math.random() > 0.4 ? '#D4AF37' : '#FFF0B8',
+                speedX: Math.random() * 1 - 0.5,
+                speedY: Math.random() * 1.5 + 0.6,
+                rotation: Math.random() * Math.PI * 2,
+                rotationSpeed: Math.random() * 0.04 - 0.02,
+                opacity: Math.random() * 0.7 + 0.3
+            });
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.rotation += p.rotationSpeed;
+
+                if (p.y > height) {
+                    p.y = -10;
+                    p.x = Math.random() * width;
+                }
+                if (p.x > width) p.x = 0;
+                if (p.x < 0) p.x = width;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                ctx.globalAlpha = p.opacity;
+                ctx.fillStyle = p.color;
+
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.radius * 2, p.radius, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            requestAnimationFrame(animatePetals);
+        }
+        animatePetals();
+    }
+
+
+    /* =========================================================
+       4. GUEST PHOTO MULTI-FILE SELECTION & UPLOAD
+       ========================================================= */
+    let selectedFiles = [];
+
+    function handleFilesSelected(files) {
+        if (!files || !files.length) return;
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            if (file.type.startsWith('image/')) {
+                selectedFiles.push(file);
+            }
+        }
+        renderPreviews();
+    }
+
+    function renderPreviews() {
+        const previewContainer = document.getElementById('preview-container');
+        const previewGrid = document.getElementById('preview-grid');
+        const previewCount = document.getElementById('preview-count');
+
+        if (!selectedFiles.length) {
+            previewContainer.classList.add('hidden');
+            previewGrid.innerHTML = '';
+            return;
+        }
+
+        previewContainer.classList.remove('hidden');
+        previewCount.textContent = `${selectedFiles.length} PHOTO(S) SELECTED`;
+        previewGrid.innerHTML = '';
+
+        selectedFiles.forEach((file, index) => {
+            const reader = new FileReader();
+            const card = document.createElement('div');
+            card.className = "relative rounded-lg overflow-hidden bg-crimson-900 border border-gold-300 aspect-square group shadow";
+
+            reader.onload = function (e) {
+                card.innerHTML = `
+                    <img src="${e.target.result}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeSelectedFile(${index})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center hover:bg-red-700 shadow" title="Remove">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[9px] text-gold-300 font-sans px-1 truncate text-center">
+                        ${file.name}
+                    </span>
+                `;
+            };
+            reader.readAsDataURL(file);
+            previewGrid.appendChild(card);
+        });
+    }
+
+    function removeSelectedFile(index) {
+        selectedFiles.splice(index, 1);
+        renderPreviews();
+    }
+
+    function clearSelectedFiles() {
+        selectedFiles = [];
+        const fileInput = document.getElementById('file-input');
+        if (fileInput) fileInput.value = '';
+        renderPreviews();
+    }
+
+    const dropZone = document.getElementById('drop-zone');
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.add('border-white', 'bg-crimson-900');
+        }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.remove('border-white', 'bg-crimson-900');
+        }, false);
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        handleFilesSelected(files);
+    });
+
+    document.getElementById('guest-upload-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!selectedFiles.length) {
+            showToast("Please select at least one photo to upload.", "fa-solid fa-circle-exclamation");
+            return;
+        }
+
+        const guestName = document.getElementById('guest-name-input').value.trim();
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        const formData = new FormData();
+        formData.append('csrfmiddlewaretoken', csrfToken);
+        formData.append('guest_name', guestName);
+
+        selectedFiles.forEach(file => {
+            formData.append('images', file);
+        });
+
+        const progressContainer = document.getElementById('upload-progress-container');
+        const progressBar = document.getElementById('upload-progress-bar');
+        const progressText = document.getElementById('upload-percentage');
+        const submitBtn = document.getElementById('upload-submit-btn');
+        const submitLabel = document.getElementById('upload-btn-label');
+
+        progressContainer.classList.remove('hidden');
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-75');
+        submitLabel.textContent = "UPLOADING...";
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '{% url "upload_photos" %}', true);
+
+        xhr.upload.onprogress = function (e) {
+            if (e.lengthComputable) {
+                const percent = Math.round((e.loaded / e.total) * 100);
+                progressBar.style.width = percent + '%';
+                progressText.textContent = percent + '%';
+            }
+        };
+
+        xhr.onload = function () {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75');
+            submitLabel.textContent = "UPLOAD PHOTOS NOW";
+
+            if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    if (response.success) {
+                        showToast(response.message || 'Photos uploaded successfully! Sent to Rithu & Robin.', 'fa-solid fa-circle-check');
+                        clearSelectedFiles();
+
+                        setTimeout(() => {
+                            progressContainer.classList.add('hidden');
+                            progressBar.style.width = '0%';
+                        }, 1500);
+                    } else {
+                        showToast(response.error || 'Upload failed', 'fa-solid fa-triangle-exclamation');
+                    }
+                } catch (err) {
+                    showToast("Upload response error", 'fa-solid fa-triangle-exclamation');
+                }
+            } else {
+                showToast("Upload failed. Please check files and try again.", 'fa-solid fa-triangle-exclamation');
+            }
+        };
+
+        xhr.onerror = function () {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75');
+            submitLabel.textContent = "UPLOAD PHOTOS NOW";
+            showToast("Network error while uploading.", 'fa-solid fa-triangle-exclamation');
+        };
+
+        xhr.send(formData);
+    });
+
+
+    /* =========================================================
+       5. LIGHTBOX MODAL HANDLERS
+       ========================================================= */
+    function openLightbox(url, guestName) {
+        const modal = document.getElementById('lightbox-modal');
+        const img = document.getElementById('lightbox-img');
+        const guestEl = document.getElementById('lightbox-guest');
+
+        img.src = url;
+        guestEl.textContent = guestName ? `Captured by: ${guestName}` : 'Guest Photo';
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        const modal = document.getElementById('lightbox-modal');
+        modal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('lightbox-modal').addEventListener('click', function (e) {
+        if (e.target === this) closeLightbox();
+    });
+
+
+    /* =========================================================
+       6. UTILITIES: COPY ADDRESS & TOAST (Font Awesome only)
+       ========================================================= */
+    function copyVenueAddress() {
+        const address = "St. George Jacobite Syrian Cathedral, Karingachira; St. Ignatius Parish Hall, Kanjiramattom";
+        navigator.clipboard.writeText(address).then(() => {
+            const icon = document.getElementById('copy-btn-icon');
+            const text = document.getElementById('copy-btn-text');
+            icon.className = "fa-solid fa-check text-emerald-400 text-sm";
+            text.textContent = "Copied!";
+            showToast("Venue details copied to clipboard!", "fa-solid fa-circle-check");
+            setTimeout(() => {
+                icon.className = "fa-regular fa-copy text-sm";
+                text.textContent = "Copy Address";
+            }, 3000);
+        });
+    }
+
+    function showToast(message, iconClass = "fa-solid fa-circle-check") {
+        const toast = document.getElementById('toast');
+        const msg = document.getElementById('toast-msg');
+        const icon = document.getElementById('toast-icon');
+
+        msg.textContent = message;
+        icon.className = iconClass + " text-gold-300 text-lg";
+
+        toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+            toast.classList.add('translate-y-[-100px]', 'opacity-0');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 4000);
+    }
+</script>
+{% endblock %}
