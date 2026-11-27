@@ -69,8 +69,11 @@
             <!-- LEFT DOOR (Full uncropped left panel) -->
             <div id="door-panel-left"
                 class="door-leaf-left-panel relative w-1/2 h-full rounded-l-[14px] sm:rounded-l-[20px] overflow-hidden">
-                <img src="/static/images/kerala_door_left.png" alt="Left Royal Wedding Door"
-                    class="w-full h-full object-fill block select-none pointer-events-none" />
+                <picture class="w-full h-full block">
+                    <source srcset="/static/images/kerala_door_left.webp" type="image/webp">
+                    <img src="/static/images/kerala_door_left.png" alt="Left Royal Wedding Door"
+                        class="w-full h-full object-fill block select-none pointer-events-none" />
+                </picture>
                 <div
                     class="door-shading-overlay absolute inset-0 bg-black/0 transition-opacity duration-1000 pointer-events-none">
                 </div>
@@ -79,8 +82,11 @@
             <!-- RIGHT DOOR (Full uncropped right panel) -->
             <div id="door-panel-right"
                 class="door-leaf-right-panel relative w-1/2 h-full rounded-r-[14px] sm:rounded-r-[20px] overflow-hidden">
-                <img src="/static/images/kerala_door_right.png" alt="Right Royal Wedding Door"
-                    class="w-full h-full object-fill block select-none pointer-events-none" />
+                <picture class="w-full h-full block">
+                    <source srcset="/static/images/kerala_door_right.webp" type="image/webp">
+                    <img src="/static/images/kerala_door_right.png" alt="Right Royal Wedding Door"
+                        class="w-full h-full object-fill block select-none pointer-events-none" />
+                </picture>
                 <div
                     class="door-shading-overlay absolute inset-0 bg-black/0 transition-opacity duration-1000 pointer-events-none">
                 </div>
@@ -185,9 +191,12 @@
                     class="h-[80vh] max-h-[80vh] w-[90vw] object-cover rounded-lg sm:h-auto sm:w-auto sm:max-h-[80vh] sm:max-w-[86vw] sm:object-contain"
                     loading="eager">
                 {% else %}
-                <img src="/static/images/wedding_invitation_banner.jpg" alt="Rithu and Robin's wedding invitation"
-                    class="h-[80vh] max-h-[80vh] w-[90vw] object-cover rounded-lg sm:h-auto sm:w-auto sm:max-h-[80vh] sm:max-w-[86vw] sm:object-contain"
-                    loading="eager">
+                <picture class="h-[80vh] max-h-[80vh] w-[90vw] block rounded-lg sm:h-auto sm:w-auto sm:max-h-[80vh] sm:max-w-[86vw]">
+                    <source srcset="/static/images/wedding_invitation_banner.webp" type="image/webp">
+                    <img src="/static/images/wedding_invitation_banner.jpg" alt="Rithu and Robin's wedding invitation"
+                        class="h-[80vh] max-h-[80vh] w-[90vw] object-cover rounded-lg sm:h-auto sm:w-auto sm:max-h-[80vh] sm:max-w-[86vw] sm:object-contain"
+                        loading="eager">
+                </picture>
                 {% endif %}
 
                 <!-- Subtle gold shimmer on hover -->
