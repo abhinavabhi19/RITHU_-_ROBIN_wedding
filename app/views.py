@@ -32,10 +32,10 @@ def index(request):
         'bride_b64': bride_b64,
         'groom_b64': groom_b64,
         'event': {
-            'bride': wedding.bride_name if wedding else 'Rithu',
+            'bride': wedding.bride_name if wedding else 'Rithu Mariya Babu',
             'bride_parents': wedding.bride_parents if wedding else 'D/o. Babu Tharian & Sheeba Babu',
             'bride_house': wedding.bride_house if wedding else 'Parackal House, Angamaly',
-            'groom': wedding.groom_name if wedding else 'Robin',
+            'groom': wedding.groom_name if wedding else 'Robin Roy',
             'groom_parents': wedding.groom_parents if wedding else 'S/o. (Late) Roy Thomas & Bindhu Roy',
             'groom_house': wedding.groom_house if wedding else 'Thottukadavil House, Kanjiramattom',
             'date': wedding.wedding_date if wedding else 'Saturday, 16 January 2027',

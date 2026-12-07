@@ -2,7 +2,7 @@ import os
 from django.db import models
 
 class WeddingSetting(models.Model):
-    title = models.CharField(max_length=200, default="Rithu & Robin Wedding")
+    title = models.CharField(max_length=200, default="Robin Roy & Rithu Mariya Babu Wedding")
     wedding_date = models.CharField(max_length=100, default="Saturday, 16 January 2027")
     wedding_time = models.CharField(max_length=100, default="10:00 AM")
     auditorium_time = models.CharField(max_length=100, default="1:00 PM")
@@ -11,13 +11,13 @@ class WeddingSetting(models.Model):
     venue_details = models.CharField(max_length=255, default="St. George Jacobite Syrian Cathedral, Karingachira")
     
     # Bride Details & Image
-    bride_name = models.CharField(max_length=100, default="Rithu")
+    bride_name = models.CharField(max_length=100, default="Rithu Mariya Babu")
     bride_parents = models.CharField(max_length=255, default="D/o. Babu Tharian & Sheeba Babu")
     bride_house = models.CharField(max_length=255, default="Parackal House, Angamaly")
     bride_image = models.ImageField(upload_to='wedding/profiles/', blank=True, null=True, help_text="Upload Bride Photo for the Bride Card")
 
     # Groom Details & Image
-    groom_name = models.CharField(max_length=100, default="Robin")
+    groom_name = models.CharField(max_length=100, default="Robin Roy")
     groom_parents = models.CharField(max_length=255, default="S/o. (Late) Roy Thomas & Bindhu Roy")
     groom_house = models.CharField(max_length=255, default="Thottukadavil House, Kanjiramattom")
     groom_image = models.ImageField(upload_to='wedding/profiles/', blank=True, null=True, help_text="Upload Groom Photo for the Groom Card")
@@ -36,7 +36,7 @@ class WeddingSetting(models.Model):
         verbose_name_plural = "Wedding Settings & Profiles"
 
     def __str__(self):
-        return f"{self.bride_name} & {self.groom_name} ({self.wedding_date})"
+        return f"{self.groom_name} & {self.bride_name} ({self.wedding_date})"
 
 
 class GuestPhoto(models.Model):

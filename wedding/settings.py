@@ -139,13 +139,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Django Jazzmin Configuration (Royal Wedding Theme)
 JAZZMIN_SETTINGS = {
-    "site_title": "Rithu & Robin Wedding Admin",
+    "site_title": "Robin Roy & Rithu Mariya Babu Wedding Admin",
     "site_header": "Wedding Administration",
-    "site_brand": "Rithu & Robin",
+    "site_brand": "Robin Roy & Rithu Mariya Babu",
     "site_logo": None,
     "login_logo": None,
-    "welcome_sign": "Welcome to Rithu & Robin's Wedding Administration",
-    "copyright": "Rithu & Robin Wedding 2027",
+    "welcome_sign": "Welcome to Robin Roy & Rithu Mariya Babu's Wedding Administration",
+    "copyright": "Robin Roy & Rithu Mariya Babu Wedding 2027",
     "search_model": ["app.GuestPhoto", "app.WeddingSetting"],
     "topmenu_links": [
         {"name": "Home Page", "url": "/"},

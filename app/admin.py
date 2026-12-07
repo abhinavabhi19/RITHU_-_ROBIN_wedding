@@ -127,5 +127,5 @@ class GuestPhotoAdmin(admin.ModelAdmin):
                     zip_file.writestr(filename, image_file.read())
 
         response = HttpResponse(zip_buffer.getvalue(), content_type='application/zip')
-        response['Content-Disposition'] = 'attachment; filename="Rithu_Robin_Wedding_Guest_Photos.zip"'
+        response['Content-Disposition'] = 'attachment; filename="Robin_Roy_Rithu_Mariya_Babu_Wedding_Guest_Photos.zip"'
         return response
